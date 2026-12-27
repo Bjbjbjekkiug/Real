@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#111616" />
+  <title>Night Shift — Harbor City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="Playable open-world driving game"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Night Shift"><span class="brand-mark">N</span><span>NIGHT<span class="brand-light">SHIFT</span><small>HARBOR CITY · 01:42 AM</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="district">OLD TOWN</span><i> / </i><span id="street">DOCK STREET</span></div>
+      <div class="top-right"><span class="weather">◌ &nbsp; LIGHT RAIN</span><span class="divider"></span><span class="day">FRI <b>14</b></span></div>
+    </header>
+
+    <section class="mission-card" id="missionCard">
+      <div class="eyebrow"><span class="eyebrow-line"></span> AVAILABLE JOB <span class="job-id">#014</span></div>
+      <h1>THE <em>HANDOFF</em></h1>
+      <p>Pick up the package at the marina.<br/>Don't let it sit in the rain.</p>
+      <div class="mission-meta"><span><small>PAY</small><b>$2,400</b></span><span><small>DISTANCE</small><b id="jobDistance">0.8 MI</b></span><span><small>TIME</small><b>03:00</b></span></div>
+      <button id="acceptJob"><span>ACCEPT JOB</span><b>↗</b></button>
+      <div class="job-hint">PRESS <kbd>ENTER</kbd> TO ACCEPT</div>
+    </section>
+
+    <section class="objective hidden" id="objective"><span class="objective-icon">◆</span><div><small id="objectiveLabel">CURRENT OBJECTIVE</small><b id="objectiveText">Get to the marina</b></div><span class="objective-distance" id="objectiveDistance">0.8 mi</span></section>
+    <div class="toast" id="toast"></div>
+
+    <aside class="right-rail">
+      <div class="minimap-wrap"><div class="map-label">HARBOR CITY <span>—</span> GPS</div><canvas id="minimap" width="192" height="192"></canvas><div class="map-coords">40° 42' 18.6" N<br/>73° 59' 04.2" W</div></div>
+      <div class="cash"><small>CASH</small><b id="cash">$8,650</b></div>
+      <div class="wanted"><small>HEAT LEVEL</small><div id="stars" class="stars">☆☆☆☆☆</div></div>
+    </aside>
+
+    <div class="vehicle-hud"><div class="speed-block"><b id="speed">000</b><span>MPH</span></div><div class="vehicle-info"><b id="vehicleName">KARIN ASTEROPE</b><small>V6 · AUTOMATIC</small></div><div class="fuel"><div class="fuel-label">FUEL <span>68%</span></div><div class="fuel-track"><i></i></div></div></div>
+    <div class="bottom-hint"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>DRIVE</span><span class="hint-gap"></span><span class="keycap wide">SPACE</span><span>HANDBRAKE</span><span class="hint-gap"></span><span class="keycap">E</span><span>ENTER / EXIT</span></div>
+    <div class="radio"><div class="radio-wave">♫</div><div><small>NOW PLAYING · WAV 102.7</small><b>Midnight City <i>—</i> The Chromatics</b></div><span class="radio-bars"><i></i><i></i><i></i><i></i></span></div>
+    <div class="vignette"></div>
+    <div class="start-overlay" id="startOverlay"><div class="start-box"><span class="start-kicker">HARBOR CITY, NEW YORK · 01:42 AM</span><h2>THE CITY<br/>DOESN'T <em>SLEEP.</em></h2><p>The rain's coming down. Your night's just getting started.</p><button id="startButton">STEP INTO THE NIGHT <span>→</span></button><div class="start-controls">WASD TO DRIVE &nbsp;·&nbsp; E TO ENTER / EXIT</div></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
